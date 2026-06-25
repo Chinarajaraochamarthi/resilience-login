@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Resilience - Sign In</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="card">
+
+  <!-- Logo FIRST -->
+  <div class="logo-wrap">
+    <img src="logo.png" alt="Resilience Logo" class="logo-img"/>
+  </div>
+
+  <!-- THEN Sign in heading -->
+  <h1>Sign in</h1>
+
+  <!-- Email Field -->
+  <div class="input-group">
+    <span class="input-icon">👤</span>
+    <input type="email" placeholder="example@domain.com" />
+  </div>
+
+  <!-- Password Field -->
+  <div class="input-group">
+    <span class="input-icon">🔑</span>
+    <input type="password" placeholder="Password" />
+  </div>
+
+  <!-- Checkbox -->
+  <div class="checkbox-row">
+    <input type="checkbox" id="keep" checked />
+    <label for="keep">Keep me signed in</label>
+  </div>
+
+  <!-- Trouble link -->
+  <a href="#" class="trouble-link">Having trouble Signing in?</a>
+
+  <!-- Sign In Button -->
+  <button class="btn-signin">Sign In</button>
+
+  <!-- Divider -->
+  <div class="divider">
+    <hr />
+    <span>Or, Sign in with</span>
+    <hr />
+  </div>
+
+  <!-- Microsoft Button -->
+  <button class="sso-btn sso-microsoft">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/4/44/Microsoft_logo.svg" alt="Microsoft" class="sso-icon"/>
+    Microsoft
+  </button>
+
+  <!-- Google Button -->
+  <button class="sso-btn sso-google">
+    <img src="https://www.google.com/favicon.ico" alt="Google" class="sso-icon"/>
+    Google
+  </button>
+
+  <!-- Footer Links -->
+  <div class="footer-links">
+    <a href="#">Terms Of Use</a>
+    <a href="#">Privacy Policy</a>
+  </div>
+
+  <!-- Powered By -->
+  <div class="powered-by">
+    Powered by <span>Striven</span>
+  </div>
+
+</div>
+
+<!-- Awareness Popup -->
+<div class="overlay" id="overlay">
+  <div class="popup">
+    <div class="popup-icon">⚠️</div>
+    <h2>You've Been Phished!</h2>
+    <p>This was a <strong>security awareness simulation</strong> by Resilience. You entered your credentials on a fake login page.</p>
+
+    <div class="tips">
+      <h3>🔐 How to stay safe:</h3>
+      <ul>
+        <li>Always check the URL before entering credentials</li>
+        <li>Look for <strong>https://</strong> and a padlock icon</li>
+        <li>Never click links from unexpected emails</li>
+        <li>When in doubt, go directly to the website yourself</li>
+      </ul>
+    </div>
+
+    <button class="popup-btn" onclick="closePopup()">I Understand ✓</button>
+  </div>
+</div>
+
+<script>
+  // Sign In button — only triggers if email & password are filled
+  document.querySelector('.btn-signin').addEventListener('click', function() {
+    const email = document.querySelector('input[type="email"]').value;
+    const password = document.querySelector('input[type="password"]').value;
+
+    // Check if both fields are filled
+    if (email === '' || password === '') {
+      alert('Please enter your email and password!');
+      return;
+    }
+
+    const btn = document.querySelector('.btn-signin');
+    btn.textContent = 'Signing in...';
+    btn.disabled = true;
+    btn.style.opacity = '0.8';
+
+    setTimeout(function() {
+      btn.textContent = 'Sign In';
+      btn.disabled = false;
+      btn.style.opacity = '1';
+      document.getElementById('overlay').classList.add('active');
+    }, 1500);
+  });
+
+  // Microsoft & Google — not available message
+  document.querySelector('.sso-microsoft').addEventListener('click', function() {
+    alert('SSO login is not available in this simulation. Please use email and password.');
+  });
+
+  document.querySelector('.sso-google').addEventListener('click', function() {
+    alert('SSO login is not available in this simulation. Please use email and password.');
+  });
+
+  // Close popup
+  function closePopup() {
+    document.getElementById('overlay').classList.remove('active');
+  }
+</script>
+
+</body>
+</html>
